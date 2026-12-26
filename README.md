@@ -23,13 +23,21 @@
 
 ## 安装
 
+从 npm 安装：
+
+```powershell
+dsh plugin add dsh-background-progress
+```
+
+若你使用多个 profile，可显式指定，例如 `dsh plugin --profile desktop add dsh-background-progress`。
+
+新发布的 npm 版本可能要等约 24 小时才会被 pnpm 的发布等待期选中。想立即安装，也可以直接从 GitHub 源码安装：
+
 ```powershell
 dsh plugin add github:hui23-debug/dsh-background-progress
 ```
 
-它直接从 GitHub 仓库安装此插件。若你使用多个 profile，可显式指定，例如 `dsh plugin --profile desktop add github:hui23-debug/dsh-background-progress`。
-
-npm 包尚未发布；发布后 `dsh plugin add dsh-background-progress` 也能用。收录到社区目录后，也可以在“插件 → 发现” / dsh-market 中找到。
+npm 包主页：https://www.npmjs.com/package/dsh-background-progress 。收录到社区目录后，也可以在“插件 → 发现” / dsh-market 中找到。
 
 兼容性：`engines.dsh` 为 `^0.3.0-rc.5`；此版本已在 DeepSeek Harness 0.3.0-rc.5 Desktop 上测试。
 
@@ -125,9 +133,21 @@ A compact progress card that lives above the message composer in [DeepSeek Harne
 dsh plugin add github:hui23-debug/dsh-background-progress
 ```
 
-This installs the plugin directly from its GitHub repository. If you use several profiles, pass the profile explicitly, for example `dsh plugin --profile desktop add github:hui23-debug/dsh-background-progress`.
+From npm:
 
-An npm package has not been published yet; once it is, `dsh plugin add dsh-background-progress` will also work. After the entry has been accepted into the community catalog, it can also be found in Plugins → Discover / dsh-market.
+```powershell
+dsh plugin add dsh-background-progress
+```
+
+If you use several profiles, pass the profile explicitly, for example `dsh plugin --profile desktop add dsh-background-progress`.
+
+Fresh npm versions may take about 24 hours before pnpm's release-age policy resolves them. To install immediately, use the GitHub source instead:
+
+```powershell
+dsh plugin add github:hui23-debug/dsh-background-progress
+```
+
+Package page: https://www.npmjs.com/package/dsh-background-progress. After the entry has been accepted into the community catalog, it can also be found in Plugins → Discover / dsh-market.
 
 Compatibility: `engines.dsh` is `^0.3.0-rc.5`; this release was tested on DeepSeek Harness 0.3.0-rc.5 Desktop.
 
