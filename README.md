@@ -4,11 +4,11 @@
 
 一个常驻在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 消息输入框上方的小卡片。它显示后台任务的实时进度、会话空闲时的绿色待命灯、当前账户余额和本对话的消耗估算。点击卡片可展开每项任务自己的进度，以及预估消耗的高峰/低峰明细，不覆盖对话。
 
-![显示余额和本对话消耗的待命卡片](screenshots/standby.png)
+![显示余额和本对话消耗的待命卡片](https://raw.githubusercontent.com/hui23-debug/dsh-background-progress/main/screenshots/standby.png)
 
-![显示总进度、余额和本对话消耗的运行中卡片](screenshots/running.png)
+![显示总进度、余额和本对话消耗的运行中卡片](https://raw.githubusercontent.com/hui23-debug/dsh-background-progress/main/screenshots/running.png)
 
-![展开后的预估对话消耗明细：高峰时段、低峰时段和合计](screenshots/expanded.png)
+![展开后的预估对话消耗明细：高峰时段、低峰时段和合计](https://raw.githubusercontent.com/hui23-debug/dsh-background-progress/main/screenshots/expanded.png)
 
 ## 功能
 
@@ -102,11 +102,11 @@ MIT。见 [LICENSE](LICENSE)。
 
 A compact progress card that lives above the message composer in [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). It shows live progress for background jobs, a green standby lamp when the conversation is idle, the current account balance, and an approximate conversation spend. Click the card to expand each task's own progress and a peak/off-peak spend breakdown without covering the chat.
 
-![Standby card showing balance and conversation spend](screenshots/standby.png)
+![Standby card showing balance and conversation spend](https://raw.githubusercontent.com/hui23-debug/dsh-background-progress/main/screenshots/standby.png)
 
-![Running card showing total progress, balance and conversation spend](screenshots/running.png)
+![Running card showing total progress, balance and conversation spend](https://raw.githubusercontent.com/hui23-debug/dsh-background-progress/main/screenshots/running.png)
 
-![Expanded conversation-spend estimate showing peak hours, off-peak hours and the total](screenshots/expanded.png)
+![Expanded conversation-spend estimate showing peak hours, off-peak hours and the total](https://raw.githubusercontent.com/hui23-debug/dsh-background-progress/main/screenshots/expanded.png)
 
 ## Features
 
