@@ -1,0 +1,8 @@
+- insert:
+    - id: background-progress
+      name: 'dsh-background-progress'
+    - id: background-auto-resume
+      name: 'dsh-background-progress/auto-resume'
+      config:
+        enabled: false
+        maxConsecutiveResumes: 3

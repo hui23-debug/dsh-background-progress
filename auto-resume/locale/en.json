@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Background task auto-resume",
+    "description": "When a background job finishes successfully and its owning conversation is idle, wakes that conversation to continue unfinished work. Failed, cancelled or already-awaited jobs are skipped; each job resumes once and consecutive wakes are bounded."
+  }
+}

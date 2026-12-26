@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Background task progress",
+    "description": "Keeps a small standby indicator above the composer and turns it into a live total-progress bar with the account balance and this conversation's estimated spend while background jobs run. Click to expand each job's progress without covering the chat. The same bundle also ships an opt-in Host plugin (off by default) that resumes the conversation after a successful background job."
+  }
+}

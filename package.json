@@ -1,0 +1,62 @@
+﻿{
+  "name": "dsh-background-progress",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "A compact live background-job progress card with account balance and conversation spend estimate, plus an opt-in auto-resume Host plugin for successful jobs.",
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "background-jobs",
+    "progress"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hui23-debug/dsh-background-progress.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hui23-debug/dsh-background-progress/issues"
+  },
+  "homepage": "https://github.com/hui23-debug/dsh-background-progress#readme",
+  "exports": {
+    ".": "./index.js",
+    "./auto-resume": "./auto-resume.js",
+    "./client": "./client.js",
+    "./auto-resume/locale/*.json": "./auto-resume/locale/*.json",
+    "./auto-resume/icon": "./auto-resume/icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "auto-resume.js",
+    "client.js",
+    "cordis.patch.yml",
+    "auto-resume/locale/*.json",
+    "auto-resume/icon.svg",
+    "locale/*.json",
+    "screenshots.json",
+    "screenshots/*.png",
+    "README.md",
+    "LICENSE",
+    "icon.svg"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-job-controller",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
