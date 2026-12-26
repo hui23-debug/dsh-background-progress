@@ -20,10 +20,12 @@ A compact progress card that lives above the message composer in [DeepSeek Harne
 ## Install
 
 ```powershell
-dsh plugin add dsh-background-progress
+dsh plugin add github:hui23-debug/dsh-background-progress
 ```
 
-If you use several profiles, pass the profile explicitly, for example `dsh plugin --profile desktop add dsh-background-progress`. After it has been accepted into the community catalog it can also be installed from Plugins → Discover / dsh-market.
+This installs the plugin directly from its GitHub repository. If you use several profiles, pass the profile explicitly, for example `dsh plugin --profile desktop add github:hui23-debug/dsh-background-progress`.
+
+An npm package has not been published yet; once it is, `dsh plugin add dsh-background-progress` will also work. After the entry has been accepted into the community catalog, it can also be found in Plugins → Discover / dsh-market.
 
 Compatibility: `engines.dsh` is `^0.3.0-rc.5`; this release was tested on DeepSeek Harness 0.3.0-rc.5 Desktop.
 
