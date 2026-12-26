@@ -37,7 +37,7 @@ npm 包尚未发布；发布后 `dsh plugin add dsh-background-progress` 也能�
 
 - 余额显示沿用 Harness 现有账户会话。插件不会读取或保存凭据。
 - 消耗估算使用 [DeepSeek 模型 & 价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) 公布的公开价格。价格以 `DEEPSEEK_PRICES_CNY` 写在 `client.js` 中；DeepSeek 调价后，内置价格可能过时。
-- 高峰时段是北京时间周一至周五 09:00–12:00、14:00–18:00；其余时段及中国法定节假日为空闲时段。代码内置了 2025–2026 年中国法定节假日日期表；即使是调休上班的周末，也仍按官方的“其余时段”归为空闲时段。
+- 高峰时段是北京时间周一至周五 09:00–12:00、14:00–18:00；其余时段及中国法定节假日为空闲时段。代码内置了 2025–2026 年中国法定节假日日期表（参考[国务院办公厅 2026 年部分节假日安排](https://www.gov.cn/zhengce/zhengceku/202511/content_7047091.htm)）；即使是调休上班的周末，也仍按官方的“其余时段”归为空闲时段。
 - 有逐请求时段数据时，插件读取会话的 `contextActivity` 投影（DeepSeek Harness 的 `dsh-context` 插件会注册它），按日期、服务商、模型以及高峰/低峰桶汇总，再套用上表价格，并把法定节假日的用量归到低峰。`tokenUsage` 只提供聚合总量，无法单独还原高峰/低峰混合；缺少 `contextActivity` 时，顶部合计退回为“按当前时段套用 `modelSelection` 当前模型价格”的估算。
 - 费用公式为：`((未缓存输入 + 缓存写入) × 未命中单价 + 缓存命中 × 命中单价 + 输出 × 输出单价) / 1,000,000`。高峰期 DeepSeek 的单价是低峰期的两倍。
 - 以上都是估算，不等于账单；跨模型、官方调价、tokenizer 或计费口径变化都可能产生偏差。
@@ -135,7 +135,7 @@ Compatibility: `engines.dsh` is `^0.3.0-rc.5`; this release was tested on DeepSe
 
 - The balance display uses the existing Harness account session. The plugin does not read or store credentials.
 - The spend estimate uses the public prices listed on [DeepSeek 模型 & 价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/). Prices are embedded in `client.js` as `DEEPSEEK_PRICES_CNY` and may become stale when DeepSeek changes its price list.
-- Peak pricing applies Monday–Friday 09:00–12:00 and 14:00–18:00 Beijing time; all other hours and Chinese public holidays are off-peak. A 2025–2026 Chinese public-holiday date table is built in. Weekend make-up workdays still count as off-peak under the official “all other times” wording.
+- Peak pricing applies Monday–Friday 09:00–12:00 and 14:00–18:00 Beijing time; all other hours and Chinese public holidays are off-peak. A 2025–2026 Chinese public-holiday date table is built in (see the [State Council’s 2026 holiday schedule](https://www.gov.cn/zhengce/zhengceku/202511/content_7047091.htm)). Weekend make-up workdays still count as off-peak under the official “all other times” wording.
 - When per-request timing data is present, the plugin reads the session's `contextActivity` projection (registered by the Harness `dsh-context` plugin), sums each date/provider/model/band bucket, applies the price table, and moves holiday usage to off-peak. `tokenUsage` only carries aggregate totals and cannot reconstruct a peak/off-peak mix by itself; without `contextActivity`, the summary total falls back to pricing the aggregate with the current `modelSelection` model and current time band.
 - Formula: `((uncached input + cache write) × miss price + cache read × hit price + output × output price) / 1,000,000`. DeepSeek's peak prices are twice its off-peak prices.
 - These are estimates, never an exact bill. Model switches, official repricing, tokenizer differences or billing-rule changes can cause deviations.
