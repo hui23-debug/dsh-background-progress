@@ -53,7 +53,18 @@ window.__ModuleLoader__.load({
       'cost.label': '本对话',
       'cost.approx': '约 {value}',
       'cost.unavailable': '暂不可用',
-      'cost.hint': '按 DeepSeek 公开单价的当前时段估算；跨峰谷或切换模型时会有偏差',
+      'cost.hintActivity': '按每次请求的时段和模型估算；点击可看高峰/低峰明细',
+      'cost.hintAggregate': '按当前时段和所选模型的公开单价估算；缺少逐请求时段明细',
+      'cost.detailTitle': '预估对话消耗',
+      'cost.peakUsed': '高峰时段',
+      'cost.offUsed': '低峰时段',
+      'cost.peakAll': '全部按高峰价',
+      'cost.offAll': '全部按低峰价',
+      'cost.tokens': '{count} tok',
+      'cost.noteActivity': '按每次请求发生时的北京时间分时段、按模型分别计价。高峰为周一至周五 9:00–12:00、14:00–18:00，其余为空闲时段；已按内置的中国法定节假日表校正。估算值，不是账单。',
+      'cost.noteAggregate': '未读取到逐请求时段数据。两行分别将全部用量按高峰价、低峰价折算；顶部合计仍按当前时段估算。估算值，不是账单。',
+      'cost.detailUnavailable': '暂不可用：缺少用量、模型价格或时段数据。',
+      'cost.partialNote': '只统计内置价格表可识别的 DeepSeek 用量。',
       'taskExpand': '查看任务详情：{label}',
       'taskCollapse': '收起任务详情：{label}',
       'taskUntitled': '未命名任务',
@@ -109,7 +120,18 @@ window.__ModuleLoader__.load({
       'cost.label': 'This chat',
       'cost.approx': '≈ {value}',
       'cost.unavailable': 'Unavailable',
-      'cost.hint': 'Estimated from DeepSeek list prices for the current time band; mixed models or peak/off-peak usage will differ',
+      'cost.hintActivity': 'Estimated from each request’s time band and model; expand for peak/off-peak details',
+      'cost.hintAggregate': 'Estimated with the current time band and selected model; per-request timing is unavailable',
+      'cost.detailTitle': 'Estimated conversation spend',
+      'cost.peakUsed': 'Peak hours',
+      'cost.offUsed': 'Off-peak hours',
+      'cost.peakAll': 'All at peak price',
+      'cost.offAll': 'All at off-peak price',
+      'cost.tokens': '{count} tok',
+      'cost.noteActivity': 'Uses each request’s Beijing-time band and model prices. Peak is Mon–Fri 09:00–12:00 and 14:00–18:00; all other times are off-peak. Built-in Chinese public-holiday dates are applied. Estimate, not a bill.',
+      'cost.noteAggregate': 'No per-request timing data was available. The two rows apply all usage at peak or off-peak prices; the summary total still uses the current band. Estimate, not a bill.',
+      'cost.detailUnavailable': 'Unavailable: usage, model price, or timing data is missing.',
+      'cost.partialNote': 'Only DeepSeek usage with a known price in the built-in table is counted.',
       'taskExpand': 'Show task details: {label}',
       'taskCollapse': 'Hide task details: {label}',
       'taskUntitled': 'Untitled task',
@@ -292,6 +314,84 @@ window.__ModuleLoader__.load({
 .bgp-cost[data-state='unavailable'] .bgp-cost-value {
   color: var(--dsw-alias-label-secondary);
   font-weight: 400;
+}
+.bgp-cost-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+  margin: 4px 1px 7px;
+  padding: 8px 9px 7px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: 8px;
+  background: var(--dsw-alias-bg-layer-2);
+}
+.bgp-cost-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 8px;
+}
+.bgp-cost-detail-title {
+  color: var(--dsw-alias-label-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.bgp-cost-detail-total {
+  margin-left: auto;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.bgp-cost-detail-amount {
+  color: var(--dsw-alias-label-primary);
+  font-weight: 600;
+}
+.bgp-cost-bands {
+  display: flex;
+  gap: 6px;
+}
+.bgp-cost-band {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 6px 8px 5px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: 7px;
+  background: var(--dsw-alias-bg-base);
+}
+.bgp-cost-band-label {
+  overflow: hidden;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 10.5px;
+  line-height: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bgp-cost-band-value {
+  color: var(--dsw-alias-label-primary);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 18px;
+}
+.bgp-cost-band-meta {
+  color: var(--dsw-alias-label-secondary);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  line-height: 13px;
+  white-space: nowrap;
+}
+.bgp-cost-detail-note {
+  margin: 0;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 10.5px;
+  line-height: 15px;
 }
 .bgp-chevron {
   flex: none;
@@ -713,30 +813,159 @@ window.__ModuleLoader__.load({
       'deepseek-v4-pro': { cacheHit: [0.15, 0.30], cacheMiss: [4.5, 9], output: [13.5, 27] },
     }
 
+    // Full-day public holidays from the State Council schedules for 2025 and 2026.
+    // Weekend make-up workdays remain off-peak because DeepSeek's rule only names
+    // Monday–Friday as eligible for peak pricing.
+    const CHINA_PUBLIC_HOLIDAYS = (() => {
+      const dates = new Set()
+      const ranges = [
+        ['2025-01-01', '2025-01-01'],
+        ['2025-01-28', '2025-02-04'],
+        ['2025-04-04', '2025-04-06'],
+        ['2025-05-01', '2025-05-05'],
+        ['2025-05-31', '2025-06-02'],
+        ['2025-10-01', '2025-10-08'],
+        ['2026-01-01', '2026-01-03'],
+        ['2026-02-15', '2026-02-23'],
+        ['2026-04-04', '2026-04-06'],
+        ['2026-05-01', '2026-05-05'],
+        ['2026-06-19', '2026-06-21'],
+        ['2026-09-25', '2026-09-27'],
+        ['2026-10-01', '2026-10-07'],
+      ]
+      for (const [start, end] of ranges) {
+        const cursor = new Date(`${start}T00:00:00Z`)
+        const last = new Date(`${end}T00:00:00Z`)
+        while (cursor <= last) {
+          dates.add(cursor.toISOString().slice(0, 10))
+          cursor.setUTCDate(cursor.getUTCDate() + 1)
+        }
+      }
+      return dates
+    })()
+
     function isPeakPricingNow(now) {
+      if (!Number.isFinite(now)) return false
       const beijing = new Date(now + 8 * 60 * 60 * 1000)
+      if (CHINA_PUBLIC_HOLIDAYS.has(beijing.toISOString().slice(0, 10))) return false
       const day = beijing.getUTCDay()
       const hour = beijing.getUTCHours() + beijing.getUTCMinutes() / 60
       return day >= 1 && day <= 5 && ((hour >= 9 && hour < 12) || (hour >= 14 && hour < 18))
     }
 
-    function estimateConversationCost(usage, modelSelection, now) {
+    function amountOf(value) {
+      return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : 0
+    }
+
+    function amountsFromBucket(bucket) {
+      const source = bucket || {}
+      return {
+        uncached: amountOf(source.uncached ?? source.uncachedInputTokens),
+        cacheRead: amountOf(source.cacheRead ?? source.cacheReadTokens),
+        cacheWrite: amountOf(source.cacheWrite ?? source.cacheWriteTokens),
+        output: amountOf(source.output ?? source.outputTokens),
+      }
+    }
+
+    function tokenTotal(amounts) {
+      return amounts.uncached + amounts.cacheRead + amounts.cacheWrite + amounts.output
+    }
+
+    function costOfAmounts(amounts, rates, peak) {
+      const index = peak ? 1 : 0
+      return (
+        (amounts.uncached + amounts.cacheWrite) * rates.cacheMiss[index]
+        + amounts.cacheRead * rates.cacheHit[index]
+        + amounts.output * rates.output[index]
+      ) / 1_000_000
+    }
+
+    function isDeepseekProvider(provider) {
+      return typeof provider === 'string' && provider.toLowerCase().includes('deepseek')
+    }
+
+    // The dsh-context plugin publishes per-request usage buckets by Beijing-time
+    // band and model through the contextActivity projection. When it is present,
+    // use those buckets so a conversation that crosses peak/off-peak periods is
+    // priced per request instead of applying one current band to every token.
+    function estimateCostFromActivity(activity) {
+      const days = activity && typeof activity === 'object' ? activity.days : undefined
+      if (!days || typeof days !== 'object') return null
+      const bands = {
+        peak: { cost: 0, tokens: 0 },
+        off: { cost: 0, tokens: 0 },
+      }
+      let hasPricedUsage = false
+      let hasUnknownDeepseekModel = false
+      let partial = false
+      for (const [date, day] of Object.entries(days)) {
+        const costByProvider = day && typeof day === 'object' ? day.cost : undefined
+        if (!costByProvider || typeof costByProvider !== 'object') continue
+        const holiday = CHINA_PUBLIC_HOLIDAYS.has(date)
+        for (const [provider, models] of Object.entries(costByProvider)) {
+          if (!models || typeof models !== 'object') continue
+          for (const [model, split] of Object.entries(models)) {
+            if (!split || typeof split !== 'object') continue
+            for (const sourceBand of ['peak', 'off']) {
+              const bucket = split[sourceBand]
+              if (!bucket || typeof bucket !== 'object') continue
+              const amounts = amountsFromBucket(bucket)
+              const tokens = tokenTotal(amounts)
+              if (tokens === 0) continue
+              if (!isDeepseekProvider(provider)) {
+                partial = true
+                continue
+              }
+              const rates = DEEPSEEK_PRICES_CNY[model]
+              if (!rates) {
+                hasUnknownDeepseekModel = true
+                continue
+              }
+              const band = holiday ? 'off' : sourceBand
+              hasPricedUsage = true
+              bands[band].cost += costOfAmounts(amounts, rates, band === 'peak')
+              bands[band].tokens += tokens
+            }
+          }
+        }
+      }
+      if (!hasPricedUsage || hasUnknownDeepseekModel) return null
+      return {
+        cost: bands.peak.cost + bands.off.cost,
+        source: 'activity',
+        peakCost: bands.peak.cost,
+        offCost: bands.off.cost,
+        peakTokens: bands.peak.tokens,
+        offTokens: bands.off.tokens,
+        partial,
+      }
+    }
+
+    function estimateConversationCost(usage, modelSelection, now, activity) {
+      const fromActivity = estimateCostFromActivity(activity)
+      if (fromActivity !== null) return fromActivity
       if (!usage || !modelSelection) return null
-      const selection = modelSelection.lastUsed || modelSelection.next
+      const selection = modelSelection.lastUsed || modelSelection.next || modelSelection.pending
       if (!selection || typeof selection.provider !== 'string' || typeof selection.model !== 'string') return null
-      if (!selection.provider.toLowerCase().includes('deepseek')) return null
+      if (!isDeepseekProvider(selection.provider)) return null
       const rates = DEEPSEEK_PRICES_CNY[selection.model]
       if (!rates) return null
+      const amounts = amountsFromBucket(usage)
       const peak = isPeakPricingNow(now)
-      const rate = values => values[peak ? 1 : 0]
-      const million = 1_000_000
-      const cost = (
-        (usage.uncachedInputTokens || 0) * rate(rates.cacheMiss)
-        + (usage.cacheWriteTokens || 0) * rate(rates.cacheMiss)
-        + (usage.cacheReadTokens || 0) * rate(rates.cacheHit)
-        + (usage.outputTokens || 0) * rate(rates.output)
-      ) / million
-      return { cost, model: selection.model, peak }
+      const peakCost = costOfAmounts(amounts, rates, true)
+      const offCost = costOfAmounts(amounts, rates, false)
+      return {
+        cost: peak ? peakCost : offCost,
+        source: 'aggregate',
+        peakCost,
+        offCost,
+        peakTokens: 0,
+        offTokens: 0,
+        currentBand: peak ? 'peak' : 'off',
+        model: selection.model,
+        peak,
+        partial: false,
+      }
     }
 
     function formatApproxCost(amount) {
@@ -825,12 +1054,52 @@ window.__ModuleLoader__.load({
           : null)
     }
 
+    function formatTokenCount(tokens) {
+      if (!Number.isFinite(tokens) || tokens <= 0) return '0'
+      return new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(tokens)
+    }
+
+    function CostDetail({ estimate, t }) {
+      const sectionProps = {
+        className: 'bgp-cost-detail',
+        'data-bgp-cost-detail': '',
+        'aria-label': t('cost.detailTitle'),
+      }
+      if (!estimate) {
+        return h('section', Object.assign({}, sectionProps, { 'data-source': 'unavailable' }),
+          h('div', { className: 'bgp-cost-detail-head' },
+            h('span', { className: 'bgp-cost-detail-title' }, t('cost.detailTitle')),
+            h('span', { className: 'bgp-cost-detail-total' }, t('cost.unavailable'))),
+          h('p', { className: 'bgp-cost-detail-note' }, t('cost.detailUnavailable')))
+      }
+      const actual = estimate.source === 'activity'
+      const band = (key, label, cost, tokens) => h('div', {
+        className: 'bgp-cost-band',
+        'data-band': key,
+      },
+        h('span', { className: 'bgp-cost-band-label' }, label),
+        h('span', { className: 'bgp-cost-band-value' }, formatApproxCost(cost)),
+        actual
+          ? h('span', { className: 'bgp-cost-band-meta' }, t('cost.tokens', { count: formatTokenCount(tokens) }))
+          : null)
+      return h('section', Object.assign({}, sectionProps, { 'data-source': estimate.source }),
+        h('div', { className: 'bgp-cost-detail-head' },
+          h('span', { className: 'bgp-cost-detail-title' }, t('cost.detailTitle')),
+          h('span', { className: 'bgp-cost-detail-total' }, t('cost.approx', { value: formatApproxCost(estimate.cost) }))),
+        h('div', { className: 'bgp-cost-bands' },
+          band('peak', t(actual ? 'cost.peakUsed' : 'cost.peakAll'), estimate.peakCost, estimate.peakTokens),
+          band('off', t(actual ? 'cost.offUsed' : 'cost.offAll'), estimate.offCost, estimate.offTokens)),
+        h('p', { className: 'bgp-cost-detail-note' }, t(actual ? 'cost.noteActivity' : 'cost.noteAggregate')),
+        estimate.partial ? h('p', { className: 'bgp-cost-detail-note' }, t('cost.partialNote')) : null)
+    }
+
     function ProgressCard({ sessionId, useBackgroundJobs, useAccountBalance, useProjection, watchRows, watchRosterStatus, observe, refreshBalance, t }) {
       const rows = useBackgroundJobs(state => state.rows[String(sessionId)] || EMPTY_ROWS)
       const observed = useBackgroundJobs(state => state.observed)
       const balance = useAccountBalance(state => state)
       const tokenUsage = useProjection('tokenUsage')
       const modelSelection = useProjection('modelSelection')
+      const contextActivity = useProjection('contextActivity')
       const [expanded, setExpanded] = useState(false)
       const [selectedId, setSelectedId] = useState(null)
       const [rosterPhase, setRosterPhase] = useState('connecting')
@@ -969,8 +1238,11 @@ window.__ModuleLoader__.load({
         ? t(rosterLost ? 'lostAria' : standby ? 'idleAria' : 'syncAria', { action: actionText })
         : t('summaryAria', { value: valueText, count: countText, action: actionText })
       const balanceText = balanceTextOf(balance, t)
-      const costEstimate = estimateConversationCost(tokenUsage, modelSelection, now)
+      const costEstimate = estimateConversationCost(tokenUsage, modelSelection, now, contextActivity)
       const costText = costEstimate ? t('cost.approx', { value: formatApproxCost(costEstimate.cost) }) : t('cost.unavailable')
+      const costTitle = costEstimate
+        ? t(costEstimate.source === 'activity' ? 'cost.hintActivity' : 'cost.hintAggregate')
+        : t('cost.unavailable')
       const summaryAriaWithBalance = `${summaryAria} · ${t('balance.label')} ${balanceText} · ${t('cost.label')} ${costText}`
       const announceKind = noTasks
         ? (rosterLost ? 'lost' : standby ? 'idle' : 'syncing')
@@ -1038,7 +1310,7 @@ window.__ModuleLoader__.load({
                 h('span', { className: 'bgp-balance-value', title: balanceText }, balanceText)),
               h('span', {
                 className: 'bgp-cost',
-                title: costEstimate ? t('cost.hint') : t('cost.unavailable'),
+                title: costTitle,
                 'data-state': costEstimate ? 'ready' : 'unavailable',
               },
                 h('span', { className: 'bgp-cost-label' }, t('cost.label')),
@@ -1046,6 +1318,7 @@ window.__ModuleLoader__.load({
               chevron('bgp-chevron')),
             expanded
               ? h('div', { id: listId, className: 'bgp-panel', 'data-bgp-panel': '' },
+                  h(CostDetail, { estimate: costEstimate, t }),
                   !noTasks
                     ? h(React.Fragment, null,
                         h('ul', { className: 'bgp-list' },
@@ -1182,8 +1455,9 @@ window.__ModuleLoader__.load({
         }, ProgressCard))
       },
       __test: {
-        analyzeJob, balanceTextOf, estimateConversationCost, formatApproxCost, formatBalance, formatDuration,
-        isPeakPricingNow, parseCurlPercent, parseFraction, parsePercent, progressFromText, stripTerminal,
+        CHINA_PUBLIC_HOLIDAYS, analyzeJob, balanceTextOf, estimateConversationCost, estimateCostFromActivity,
+        formatApproxCost, formatBalance, formatDuration, formatTokenCount, isPeakPricingNow, parseCurlPercent,
+        parseFraction, parsePercent, progressFromText, stripTerminal,
       },
     }
   },

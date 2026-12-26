@@ -2,11 +2,13 @@
 
 中文 · [English](#english)
 
-一个常驻在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 消息输入框上方的小卡片。它显示后台任务的实时进度、会话空闲时的绿色待命灯、当前账户余额和本对话的消耗估算。点击卡片可展开每项任务自己的进度，不覆盖对话。
+一个常驻在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 消息输入框上方的小卡片。它显示后台任务的实时进度、会话空闲时的绿色待命灯、当前账户余额和本对话的消耗估算。点击卡片可展开每项任务自己的进度，以及预估消耗的高峰/低峰明细，不覆盖对话。
 
 ![显示余额和本对话消耗的待命卡片](screenshots/standby.png)
 
 ![显示总进度、余额和本对话消耗的运行中卡片](screenshots/running.png)
+
+![展开后的预估对话消耗明细：高峰时段、低峰时段和合计](screenshots/expanded.png)
 
 ## 功能
 
@@ -16,7 +18,7 @@
 - **可展开任务列表。** 每项任务显示状态、耗时、最新进度行和它自己的进度条。展开任务可看到命令和实时输出尾部。
 - **准确的待命语义。** 只有任务流已连接且没有可展示任务时才显示“待命”。同步中和断线状态会明确显示；已完成任务会保留约 8 秒，然后回到待命。
 - **账户余额。** 通过 Harness 现有账户界面和 `remote.account.getBalance` 读取。金额在待命、运行和展开状态下都保留，并在账户变化、窗口重新获得焦点或重新可见、后台任务结束时刷新。
-- **本对话消耗估算。** 显示为“本对话 约 ¥x.xx”。它使用会话的 `tokenUsage` 和 `modelSelection` 投影以及 DeepSeek 公布的人民币价格，分别计算缓存命中输入、缓存未命中输入和输出，并按当前北京时间选择高峰或空闲价格。缓存写入 token 按缓存未命中输入计价。这只是估算，不是账单；未知模型显示“暂不可用”。
+- **本对话消耗估算。** 收起时默认只在原来的位置显示总费用“本对话 约 ¥x.xx”。点击展开后，除后台任务明细外，还会显示预估对话消耗明细：高峰时段和低峰时段各自的金额、对应 token 数，以及合计。有逐请求用量数据时，按每次请求发生时的北京时间分到高峰或低峰，并按当时使用的模型分别计价；跨时段、切换模型的对话会按各自实际用量混合计算。取不到逐请求时段数据时，展开处改为显示“全部按高峰价”和“全部按低峰价”两种全量折算，顶部合计则按当前时段估算。缓存写入 token 按缓存未命中输入计价；未知模型或缺少用量/价格时显示“暂不可用”。这只是估算，不是账单。
 - **可选的自动续做插件（默认关闭）。** bundle 还包含一个 Host 插件，在后台任务成功后唤醒空闲对话。见下文。
 
 ## 安装
@@ -35,7 +37,10 @@ npm 包尚未发布；发布后 `dsh plugin add dsh-background-progress` 也能�
 
 - 余额显示沿用 Harness 现有账户会话。插件不会读取或保存凭据。
 - 消耗估算使用 [DeepSeek 模型 & 价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) 公布的公开价格。价格以 `DEEPSEEK_PRICES_CNY` 写在 `client.js` 中；DeepSeek 调价后，内置价格可能过时。
-- 高峰时段近似为北京时间周一至周五 09:00–12:00 和 14:00–18:00，未考虑中国法定节假日。跨峰谷的对话、切换模型或对话中途调价，都会让实际费用与显示估算产生差异。
+- 高峰时段是北京时间周一至周五 09:00–12:00、14:00–18:00；其余时段及中国法定节假日为空闲时段。代码内置了 2025–2026 年中国法定节假日日期表；即使是调休上班的周末，也仍按官方的“其余时段”归为空闲时段。
+- 有逐请求时段数据时，插件读取会话的 `contextActivity` 投影（DeepSeek Harness 的 `dsh-context` 插件会注册它），按日期、服务商、模型以及高峰/低峰桶汇总，再套用上表价格，并把法定节假日的用量归到低峰。`tokenUsage` 只提供聚合总量，无法单独还原高峰/低峰混合；缺少 `contextActivity` 时，顶部合计退回为“按当前时段套用 `modelSelection` 当前模型价格”的估算。
+- 费用公式为：`((未缓存输入 + 缓存写入) × 未命中单价 + 缓存命中 × 命中单价 + 输出 × 输出单价) / 1,000,000`。高峰期 DeepSeek 的单价是低峰期的两倍。
+- 以上都是估算，不等于账单；跨模型、官方调价、tokenizer 或计费口径变化都可能产生偏差。
 - 显示值永远不会被当作精确账单。
 
 ## 可选：后台任务成功结束后自动续做
@@ -95,11 +100,13 @@ MIT。见 [LICENSE](LICENSE)。
 
 [中文](#后台任务进度条) · English
 
-A compact progress card that lives above the message composer in [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). It shows live progress for background jobs, a green standby lamp when the conversation is idle, the current account balance, and an approximate conversation spend. Click the card to expand each task's own progress without covering the chat.
+A compact progress card that lives above the message composer in [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). It shows live progress for background jobs, a green standby lamp when the conversation is idle, the current account balance, and an approximate conversation spend. Click the card to expand each task's own progress and a peak/off-peak spend breakdown without covering the chat.
 
 ![Standby card showing balance and conversation spend](screenshots/standby.png)
 
 ![Running card showing total progress, balance and conversation spend](screenshots/running.png)
+
+![Expanded conversation-spend estimate showing peak hours, off-peak hours and the total](screenshots/expanded.png)
 
 ## Features
 
@@ -109,7 +116,7 @@ A compact progress card that lives above the message composer in [DeepSeek Harne
 - **Expandable task list.** Each task shows status, elapsed time, latest progress line, and its own progress bar. Expanding a task reveals its command and the tail of its live output.
 - **Idle semantics.** “Standby” appears only when the task stream is connected and there is no displayable task. Syncing and disconnected states are shown explicitly; finished tasks remain visible for about 8 seconds before returning to standby.
 - **Account balance.** Read through Harness's existing account UI and `remote.account.getBalance`. The amount stays visible in standby, running and expanded states, and is refreshed when the account changes, the window regains focus or visibility, or a background task ends.
-- **Conversation spend estimate.** Shown as “This chat ≈ ¥x.xx”. It uses the session's `tokenUsage` and `modelSelection` projections and DeepSeek's published CNY prices, separating cache-hit input, cache-miss input, and output, and selecting peak or off-peak pricing for the current Beijing time. Cache-write tokens are priced as cache-miss input. This is an estimate, not a bill; unknown models show “Unavailable”.
+- **Conversation spend estimate.** When collapsed, the original cost chip shows only the total, “This chat ≈ ¥x.xx”. Expanding the card adds a spend breakdown beside the background-task details: peak-hours and off-peak-hours amounts, their token counts, and the total. When per-request usage data is available, each request is assigned to its actual Beijing-time band and priced with the model it used, so conversations that cross time bands or switch models are mixed from their actual usage. Without per-request timing data, the two rows become “All at peak price” and “All at off-peak price” scenarios for the aggregate usage, while the summary total falls back to the current time band. Cache-write tokens are priced as cache-miss input. Unknown models or missing usage/prices show “Unavailable”. This is an estimate, not a bill.
 - **Optional auto-resume plugin (off by default).** The bundle also contains a Host plugin for resuming an idle conversation after a successful background job. See below.
 
 ## Install
@@ -128,8 +135,10 @@ Compatibility: `engines.dsh` is `^0.3.0-rc.5`; this release was tested on DeepSe
 
 - The balance display uses the existing Harness account session. The plugin does not read or store credentials.
 - The spend estimate uses the public prices listed on [DeepSeek 模型 & 价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/). Prices are embedded in `client.js` as `DEEPSEEK_PRICES_CNY` and may become stale when DeepSeek changes its price list.
-- Peak hours are approximated as Monday–Friday 09:00–12:00 and 14:00–18:00 Beijing time; Chinese public holidays are not modelled. A conversation spanning peak and off-peak periods, switching models, or changing prices mid-conversation will differ from the displayed estimate.
-- The display is never presented as an exact bill.
+- Peak pricing applies Monday–Friday 09:00–12:00 and 14:00–18:00 Beijing time; all other hours and Chinese public holidays are off-peak. A 2025–2026 Chinese public-holiday date table is built in. Weekend make-up workdays still count as off-peak under the official “all other times” wording.
+- When per-request timing data is present, the plugin reads the session's `contextActivity` projection (registered by the Harness `dsh-context` plugin), sums each date/provider/model/band bucket, applies the price table, and moves holiday usage to off-peak. `tokenUsage` only carries aggregate totals and cannot reconstruct a peak/off-peak mix by itself; without `contextActivity`, the summary total falls back to pricing the aggregate with the current `modelSelection` model and current time band.
+- Formula: `((uncached input + cache write) × miss price + cache read × hit price + output × output price) / 1,000,000`. DeepSeek's peak prices are twice its off-peak prices.
+- These are estimates, never an exact bill. Model switches, official repricing, tokenizer differences or billing-rule changes can cause deviations.
 
 ## Optional: auto-resume after a successful background job
 
