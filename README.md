@@ -4,6 +4,12 @@
 
 一个常驻在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 消息输入框上方的小卡片。它显示后台任务的实时进度、会话空闲时的绿色待命灯、当前账户余额和本对话的消耗估算。点击卡片可展开每项任务自己的进度，以及预估消耗的高峰/低峰明细，不覆盖对话。
 
+## 为什么做这个
+
+有一天，我想装 ComfyUI，让 AI 帮我下载模型。后台任务一开，我就不知道它是在慢慢下，还是已经卡住了；下载结束后，还得自己重新开对话，催它做下一步。
+
+所以我做了这张常驻在输入框上方的小卡片：让进度看得见，也试着让下一步自己接上。
+
 ![显示余额和本对话消耗的待命卡片](https://raw.githubusercontent.com/hui23-debug/dsh-background-progress/main/screenshots/standby.png)
 
 ![显示总进度、余额和本对话消耗的运行中卡片](https://raw.githubusercontent.com/hui23-debug/dsh-background-progress/main/screenshots/running.png)
@@ -109,6 +115,12 @@ MIT。见 [LICENSE](LICENSE)。
 [中文](#后台任务进度条) · English
 
 A compact progress card that lives above the message composer in [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). It shows live progress for background jobs, a green standby lamp when the conversation is idle, the current account balance, and an approximate conversation spend. Click the card to expand each task's own progress and a peak/off-peak spend breakdown without covering the chat.
+
+## Why I built this
+
+One night I wanted to install ComfyUI and had AI download the models for me. Once the tasks went into the background, I could not tell whether they were still downloading or had stalled. After they finished, I still had to reopen the conversation and ask for the next step.
+
+So I built this small card: keep progress visible, and try to let the next step pick itself up.
 
 ![Standby card showing balance and conversation spend](https://raw.githubusercontent.com/hui23-debug/dsh-background-progress/main/screenshots/standby.png)
 
