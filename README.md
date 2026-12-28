@@ -48,7 +48,7 @@ dsh plugin add github:hui23-debug/dsh-background-progress
 
 npm 包主页：https://www.npmjs.com/package/dsh-background-progress 。收录到社区目录后，也可以在“插件 → 发现” / dsh-market 中找到。
 
-兼容性：`engines.dsh` 为 `^0.3.0-rc.5`；此版本已在 DeepSeek Harness 0.3.0-rc.5 Desktop 上测试。
+兼容性：`engines.dsh` 为 `^0.4.0-rc.1`；此版本已在 DeepSeek Harness 0.4.0-rc.1 Desktop 上测试。
 
 ## 账户余额与消耗估算
 
@@ -163,7 +163,7 @@ Installing from GitHub source requires Git on your machine.
 
 Package page: https://www.npmjs.com/package/dsh-background-progress. After the entry has been accepted into the community catalog, it can also be found in Plugins → Discover / dsh-market.
 
-Compatibility: `engines.dsh` is `^0.3.0-rc.5`; this release was tested on DeepSeek Harness 0.3.0-rc.5 Desktop.
+Compatibility: `engines.dsh` is `^0.4.0-rc.1`; this release was tested on DeepSeek Harness 0.4.0-rc.1 Desktop.
 
 ## Account balance and spend estimate
 

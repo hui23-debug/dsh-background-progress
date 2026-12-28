@@ -1,6 +1,6 @@
 {
   "name": "dsh-background-progress",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "license": "MIT",
   "type": "module",
   "description": "A compact live background-job progress card with account balance and conversation spend estimate, plus an opt-in auto-resume Host plugin for successful jobs.",
@@ -44,7 +44,7 @@
     "icon.svg"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.5"
+    "dsh": "^0.4.0-rc.1"
   },
   "dsh": {
     "bundle": {

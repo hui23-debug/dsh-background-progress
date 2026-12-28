@@ -1340,7 +1340,7 @@ window.__ModuleLoader__.load({
     }
 
     return {
-      inject: ['slots', 'jobs', 'locale', 'remote', 'remote.job'],
+      inject: ['slots', 'jobs', 'locale', 'remote', 'remote:job'],
       apply(ctx) {
         ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'background-progress: dictionaries')
         const jobsSource = ctx.jobs.state
@@ -1375,7 +1375,7 @@ window.__ModuleLoader__.load({
         const balance = createBalanceStore()
         const refreshBalance = () => { balance.refresh() }
         ctx.effect(() => () => balance.dispose(), 'background-progress: balance lifetime')
-        ctx.inject(['accountUi', 'remote', 'remote.account'], scope => {
+        ctx.inject(['accountUi', 'remote', 'remote:account'], scope => {
           let active = true
           let request = 0
           const read = async () => {
