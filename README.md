@@ -44,6 +44,8 @@ dsh plugin add dsh-background-progress
 dsh plugin add github:hui23-debug/dsh-background-progress
 ```
 
+从 GitHub 源码安装需要本机已安装 Git。
+
 npm 包主页：https://www.npmjs.com/package/dsh-background-progress 。收录到社区目录后，也可以在“插件 → 发现” / dsh-market 中找到。
 
 兼容性：`engines.dsh` 为 `^0.3.0-rc.5`；此版本已在 DeepSeek Harness 0.3.0-rc.5 Desktop 上测试。
@@ -143,10 +145,6 @@ A compact progress card that lives above the message composer in [DeepSeek Harne
 
 ## Install
 
-```powershell
-dsh plugin add github:hui23-debug/dsh-background-progress
-```
-
 From npm:
 
 ```powershell
@@ -160,6 +158,8 @@ Fresh npm versions may take about 24 hours before pnpm's release-age policy reso
 ```powershell
 dsh plugin add github:hui23-debug/dsh-background-progress
 ```
+
+Installing from GitHub source requires Git on your machine.
 
 Package page: https://www.npmjs.com/package/dsh-background-progress. After the entry has been accepted into the community catalog, it can also be found in Plugins → Discover / dsh-market.
 
