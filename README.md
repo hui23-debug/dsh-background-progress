@@ -30,15 +30,15 @@
 
 ## 安装
 
-从 npm 安装：
+从 npm 安装当前兼容 DSH 0.4 的版本：
 
 ```powershell
-dsh plugin add dsh-background-progress
+dsh plugin add dsh-background-progress@1.0.2
 ```
 
-若你使用多个 profile，可显式指定，例如 `dsh plugin --profile desktop add dsh-background-progress`。
+若你使用多个 profile，可显式指定，例如 `dsh plugin --profile desktop add dsh-background-progress@1.0.2`。
 
-新发布的 npm 版本可能要等约 24 小时才会被 pnpm 的发布等待期选中。想立即安装，也可以直接从 GitHub 源码安装：
+新发布的 `1.0.2` 在约 24 小时内可能还不被不带版本号的安装命令选中，而旧的 `1.0.1` 与 DSH 0.4 不兼容。在发布等待期结束前，请像上面这样显式写 `@1.0.2`；或者直接从 GitHub 源码安装：
 
 ```powershell
 dsh plugin add github:hui23-debug/dsh-background-progress
@@ -145,15 +145,15 @@ A compact progress card that lives above the message composer in [DeepSeek Harne
 
 ## Install
 
-From npm:
+Install the current DSH 0.4-compatible release from npm:
 
 ```powershell
-dsh plugin add dsh-background-progress
+dsh plugin add dsh-background-progress@1.0.2
 ```
 
-If you use several profiles, pass the profile explicitly, for example `dsh plugin --profile desktop add dsh-background-progress`.
+If you use several profiles, pass the profile explicitly, for example `dsh plugin --profile desktop add dsh-background-progress@1.0.2`.
 
-Fresh npm versions may take about 24 hours before pnpm's release-age policy resolves them. To install immediately, use the GitHub source instead:
+For about 24 hours after release, an unversioned install may still resolve the older `1.0.1`, which is incompatible with DSH 0.4. Pin `@1.0.2` as shown above during that window, or install from GitHub source:
 
 ```powershell
 dsh plugin add github:hui23-debug/dsh-background-progress
