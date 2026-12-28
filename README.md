@@ -4,11 +4,12 @@
 
 一个常驻在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 消息输入框上方的小卡片。它显示后台任务的实时进度、会话空闲时的绿色待命灯、当前账户余额和本对话的消耗估算。点击卡片可展开每项任务自己的进度，以及预估消耗的高峰/低峰明细，不覆盖对话。
 
-## 为什么做这个
+## 它能解决什么问题
 
-有一天，我想装 ComfyUI，让 AI 帮我下载模型。后台任务一开，我就不知道它是在慢慢下，还是已经卡住了；下载结束后，还得自己重新开对话，催它做下一步。
-
-所以我做了这张常驻在输入框上方的小卡片：让进度看得见，也试着让下一步自己接上。
+- **后台任务“躲起来”了**：任务挂到后台以后，不知道它是在正常下载、只是很慢，还是已经卡住。
+- **不知道还要不要等**：没有进度，就没法判断该继续等，还是换下载源、换工具。
+- **下载结束还要人接力**：下载完成后，还得自己重新开对话，一步步催 AI 解压、装依赖、启动 ComfyUI、补模型和 LoRA，直到真的能出图。
+- **对话花销不透明**：想随手知道本对话大概花了多少，以及高峰、低峰分别是多少。
 
 ![显示余额和本对话消耗的待命卡片](https://raw.githubusercontent.com/hui23-debug/dsh-background-progress/main/screenshots/standby.png)
 
@@ -116,11 +117,12 @@ MIT。见 [LICENSE](LICENSE)。
 
 A compact progress card that lives above the message composer in [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). It shows live progress for background jobs, a green standby lamp when the conversation is idle, the current account balance, and an approximate conversation spend. Click the card to expand each task's own progress and a peak/off-peak spend breakdown without covering the chat.
 
-## Why I built this
+## What problems does it solve?
 
-One night I wanted to install ComfyUI and had AI download the models for me. Once the tasks went into the background, I could not tell whether they were still downloading or had stalled. After they finished, I still had to reopen the conversation and ask for the next step.
-
-So I built this small card: keep progress visible, and try to let the next step pick itself up.
+- **Background jobs are out of sight.** Once a task goes to the background, you cannot tell whether it is downloading normally, just slow, or already stuck.
+- **You do not know whether to keep waiting.** Without progress, you cannot decide whether to switch download sources or tools.
+- **After the download, you are still on the hook.** You have to reopen the conversation and prompt again for unzip, dependencies, ComfyUI, missing models and LoRA, until it can actually produce an image.
+- **Conversation spend is opaque.** You cannot quickly see roughly how much this chat has cost, or how its peak and off-peak portions compare.
 
 ![Standby card showing balance and conversation spend](https://raw.githubusercontent.com/hui23-debug/dsh-background-progress/main/screenshots/standby.png)
 
