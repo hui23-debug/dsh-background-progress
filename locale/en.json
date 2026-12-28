@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Background task progress",
-    "description": "Keeps a small standby indicator above the composer and turns it into a live total-progress bar with the account balance and this conversation's estimated spend while background jobs run. Click to expand each job's progress and the estimated spend's peak/off-peak breakdown without covering the chat. The same bundle also ships an opt-in Host plugin (off by default) that resumes the conversation after a successful background job."
+    "description": "A visible light for background jobs in DeepSeek Harness. When a download, install, or generation job moves to the background, a card above the composer shows standby, live total progress, account balance, and this chat's estimated spend; expand it to see each job's progress, elapsed time, and live output, plus a peak/off-peak conversation-spend breakdown. If progress stalls, you can spot it and switch sources or tools; jobs without measurable progress show “Waiting for progress” instead of a made-up number. The same bundle also includes an optional auto-resume Host plugin (off by default): when a background job succeeds and the original conversation is idle, it wakes the conversation to continue the next step."
   }
 }

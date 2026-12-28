@@ -2,7 +2,11 @@
 
 中文 · [English](#english)
 
-一个常驻在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 消息输入框上方的小卡片。它显示后台任务的实时进度、会话空闲时的绿色待命灯、当前账户余额和本对话的消耗估算。点击卡片可展开每项任务自己的进度，以及预估消耗的高峰/低峰明细，不覆盖对话。
+给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的后台任务一盏看得见的灯。下载、安装或生成任务转到后台后，输入框上方会显示待命状态、实时总进度、账户余额和本对话花费；点击可展开每个任务的进度、耗时、实时输出，以及带高峰/低峰明细的对话消耗估算。
+
+进度长时间不动，你能及时发现并换源或换工具；没有可测量进度的任务只显示“等待进度”，不编造数字。
+
+同一 bundle 还带一个可选的自动续做 Host 插件（默认关闭）：后台任务成功结束且原会话空闲时，它会唤醒对话继续完成下一步。
 
 ## 它能解决什么问题
 
@@ -33,12 +37,12 @@
 从 npm 安装当前兼容 DSH 0.4 的版本：
 
 ```powershell
-dsh plugin add dsh-background-progress@1.0.2
+dsh plugin add dsh-background-progress@1.0.3
 ```
 
-若你使用多个 profile，可显式指定，例如 `dsh plugin --profile desktop add dsh-background-progress@1.0.2`。
+若你使用多个 profile，可显式指定，例如 `dsh plugin --profile desktop add dsh-background-progress@1.0.3`。
 
-新发布的 `1.0.2` 在约 24 小时内可能还不被不带版本号的安装命令选中，而旧的 `1.0.1` 与 DSH 0.4 不兼容。在发布等待期结束前，请像上面这样显式写 `@1.0.2`；或者直接从 GitHub 源码安装：
+新发布的 `1.0.3` 在约 24 小时内可能还不被不带版本号的安装命令选中，而旧的 `1.0.1` 与 DSH 0.4 不兼容。在发布等待期结束前，请像上面这样显式写 `@1.0.3`；或者直接从 GitHub 源码安装：
 
 ```powershell
 dsh plugin add github:hui23-debug/dsh-background-progress
@@ -117,7 +121,11 @@ MIT。见 [LICENSE](LICENSE)。
 
 [中文](#后台任务进度条) · English
 
-A compact progress card that lives above the message composer in [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). It shows live progress for background jobs, a green standby lamp when the conversation is idle, the current account balance, and an approximate conversation spend. Click the card to expand each task's own progress and a peak/off-peak spend breakdown without covering the chat.
+A visible light for background jobs in [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). When a download, install, or generation job moves to the background, a card above the composer shows standby, live total progress, account balance, and this chat's estimated spend; expand it to see each job's progress, elapsed time, and live output, plus a peak/off-peak conversation-spend breakdown.
+
+If progress stalls, you can spot it and switch sources or tools; jobs without measurable progress show “Waiting for progress” instead of a made-up number.
+
+The same bundle also includes an optional auto-resume Host plugin (off by default): when a background job succeeds and the original conversation is idle, it wakes the conversation to continue the next step.
 
 ## What problems does it solve?
 
@@ -148,12 +156,12 @@ A compact progress card that lives above the message composer in [DeepSeek Harne
 Install the current DSH 0.4-compatible release from npm:
 
 ```powershell
-dsh plugin add dsh-background-progress@1.0.2
+dsh plugin add dsh-background-progress@1.0.3
 ```
 
-If you use several profiles, pass the profile explicitly, for example `dsh plugin --profile desktop add dsh-background-progress@1.0.2`.
+If you use several profiles, pass the profile explicitly, for example `dsh plugin --profile desktop add dsh-background-progress@1.0.3`.
 
-For about 24 hours after release, an unversioned install may still resolve the older `1.0.1`, which is incompatible with DSH 0.4. Pin `@1.0.2` as shown above during that window, or install from GitHub source:
+For about 24 hours after release, an unversioned install may still resolve the older `1.0.1`, which is incompatible with DSH 0.4. Pin `@1.0.3` as shown above during that window, or install from GitHub source:
 
 ```powershell
 dsh plugin add github:hui23-debug/dsh-background-progress
